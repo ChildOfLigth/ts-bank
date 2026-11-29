@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.bank-card {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 1.586 / 1;
+  height: auto;
+  padding: 24px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.bank-card#standart {
+  background: linear-gradient(135deg, #56b4e8 0%, #1976b9 100%);
+}
+
+.bank-card#credit {
+  background: linear-gradient(135deg, #8e2948 0%, #65152f 55%, #421020 100%);
+}
+
+.bank-card_icon {
+  align-self: flex-end;
+  width: 6%;
+  min-width: 30px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.bank-card_balance {
+  align-self: center;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.bank-card_basic-info {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bank-card_basic-info p:nth-child(2) {
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.bank-card#empty {
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #1769ed;
+  background-color: rgba(23, 105, 237, 0.4);
+}
+
+.bank-card#empty .bank-card_add-new-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.6);
+  font-size: 32px;
+  line-height: 1;
+  color: #1769ed;
+  cursor: pointer;
+  box-sizing: border-box;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.bank-card#empty .bank-card_add-new-card:hover {
+  background-color: #ffffff;
+  transform: scale(1.1);
+}
+
+.bank-card#empty .bank-card_add-new-card:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 600px) {
+  .bank-card_balance {
+    font-size: 22px;
+  }
+
+  .bank-card_basic-info {
+    font-size: 14px;
+  }
+  .bank-card_basic-info p:nth-child(2) {
+    font-size: 16px;
+  }
+}

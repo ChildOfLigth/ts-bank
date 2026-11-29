@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "removeComments": true,
+    "rootDir": "ts",
+    "outDir": "js",
+    "sourceMap": true
+  },
+  "include": ["ts/**/*"]
+}

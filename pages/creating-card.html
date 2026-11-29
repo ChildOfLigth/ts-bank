@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Створення карти</title>
+    <link rel="stylesheet" href="/styles/creating-card.css" />
+  </head>
+  <body>
+    <main class="creating-card">
+      <section class="creating-card_selected-card">
+        <div class="selected-card_title-block">
+          <h1 class="title-block_title"></h1>
+          <p class="title-block_description">
+            Яку картку ви хотіли б відкрити?
+          </p>
+        </div>
+
+        <ul class="selected-card_all-cards">
+          <li class="all-cards_card" id="standart">
+            <div class="card_wrapper">
+              <div class="wrapper_top-part">
+                <img src="../imgs/social-media.png" alt="MasterCard bank" />
+              </div>
+
+              <p class="wrapper_cvv-code">UA-388</p>
+            </div>
+
+            <p class="card_type">Стандартна</p>
+          </li>
+
+          <li class="all-cards_card" id="credit">
+            <div class="card_wrapper">
+              <div class="wrapper_top-part">
+                <img src="../imgs/social-media.png" alt="MasterCard bank" />
+              </div>
+
+              <p class="wrapper_cvv-code">UA-388</p>
+            </div>
+
+            <p class="card_type">Кредитна</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="creating-card_pin-code hidden">
+        <div class="pin-code_title-block">
+          <h1 class="title-block_title">Придумайте пін-код картки</h1>
+          <p class="title-block_description">Введіть 4 цифри</p>
+        </div>
+
+        <form class="pin-code_form" id="pinForm">
+          <div class="form_inputs">
+            <input
+              class="inputs_input"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]"
+              maxlength="1"
+              autocomplete="off"
+              aria-label="Цифра 1"
+              value=""
+              required
+            />
+            <input
+              class="inputs_input"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]"
+              maxlength="1"
+              autocomplete="off"
+              aria-label="Цифра 2"
+              value=""
+              required
+            />
+            <input
+              class="inputs_input"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]"
+              maxlength="1"
+              autocomplete="off"
+              aria-label="Цифра 3"
+              value=""
+              required
+            />
+            <input
+              class="inputs_input"
+              type="password"
+              inputmode="numeric"
+              pattern="[0-9]"
+              maxlength="1"
+              autocomplete="off"
+              aria-label="Цифра 4"
+              value=""
+              required
+            />
+          </div>
+
+          <button class="form_button" type="submit">Продовжити</button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="/js/creating-card.js"></script>
+  </body>
+</html>

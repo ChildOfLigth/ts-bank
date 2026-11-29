@@ -1,0 +1,35 @@
+import { getUser } from "./actions.js";
+import { User } from "./types";
+import { usersList } from "./usersList.js";
+
+const completionBlock = document.querySelector(
+  ".start-block_completion-creation",
+) as HTMLElement;
+
+const wrapperForm = document.querySelector(".main_form-wrapper") as HTMLElement;
+const form = wrapperForm.querySelector(
+  ".form-wrapper_registr-user",
+) as HTMLFormElement;
+
+const user = getUser();
+
+if (user !== null && user !== undefined) {
+  usersList.push(user);
+  window.navigation.navigate("/pages/dashboard.html");
+};
+
+const handleRegistration = (e: Event) => {
+  e.preventDefault();
+
+  const formData = new FormData(form);
+  const newUser = {
+    id: crypto.randomUUID(),
+    ...Object.fromEntries(formData.entries()),
+  } as User;
+
+  localStorage.setItem("user", JSON.stringify(newUser));
+  wrapperForm.classList.add("hidden");
+  completionBlock.classList.remove("hidden");
+};
+
+form.addEventListener("submit", handleRegistration);

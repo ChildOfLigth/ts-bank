@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="/styles/dashboard.css" />
+    <link rel="stylesheet" href="/styles/reset-styles.css" />
+    <link rel="stylesheet" href="/styles/bank-card.css" />
+
+    <title>Main</title>
+  </head>
+  <body>
+    <main class="dashboard">
+      <section class="dashboard_top-part">
+        <div class="swiper top-part_cards-list">
+          <ul class="swiper-wrapper"></ul>
+        </div>
+
+        <div class="top-part_operations">
+          <button
+            class="operations_func-btn"
+            id="account-top-up"
+            title="Поповнення особистої картки"
+          >
+            <img
+              src="/imgs/top-up.png"
+              alt="Button for topping up a personal card"
+            />
+          </button>
+
+          <button
+            class="operations_func-btn"
+            id="transferring-money"
+            title="Переказ грошей зі своєї картки"
+          >
+            <img
+              src="/imgs/data-exchange.png"
+              alt="Button for transferring funds from one card to another"
+            />
+          </button>
+
+          <button
+            class="operations_func-btn"
+            id="transfer-between-own-cards"
+            title="Переказ грошей між своїми картами"
+          >
+            <img
+              src="/imgs/data-exchange.png"
+              alt="Button for transferring funds from one card to another"
+            />
+          </button>
+        </div>
+      </section>
+
+      <section class="dashboard_actions"></section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+    <script type="module" src="/js/swiper.js"></script>
+    <script type="module" async src="/js/dashboard/cardsList.js"></script>
+    <script
+      type="module"
+      async
+      src="/js/dashboard/operatiosWithCard.js"
+    ></script>
+    <script type="module" src="/js/dashboard/actionsList.js"></script>
+  </body>
+</html>
