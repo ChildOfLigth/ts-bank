@@ -9,7 +9,7 @@ type User = {
 
 type TypeCard = "standart" | "credit";
 
-type TypeOperations = "topUpBalance" | "transferringMoney" | "topUpAnotherPersonalCard";
+type TypeOperations = "topUpBalance" | "transferringMoney";
 
 type TransacHistoryObj = {
   idOperation: string,

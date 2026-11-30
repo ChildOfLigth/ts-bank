@@ -44,6 +44,36 @@ class ModalAction extends HTMLElement {
             : "";
         return cardsList;
     }
+    showSuccessMessage(res) {
+        const content = this.shadowRoot.querySelector(".modal-window_content");
+        if (!content)
+            return;
+        const isSuccess = res === "successfully";
+        content.innerHTML = `
+    <div class="content_result" data-status="${res}">
+      <div class="result_icon">${isSuccess ? "✓" : "!"}</div>
+      <h2 class="result_title">
+        ${isSuccess ? "Операція виконана успішно" : "Операцію не виконано"}
+      </h2>
+      <p class="result_description">
+        ${isSuccess
+            ? "Кошти успішно зараховано. Натисніть кнопку, щоб повернутися."
+            : "Не вдалося виконати операцію. Будь ласка, повторіть запит пізніше."}
+      </p>
+      <button class="result_btn" type="button">
+        ${isSuccess ? "Повернутися" : "Продовжити"}
+      </button>
+    </div>
+  `;
+        content.querySelector(".result_btn")?.addEventListener("click", () => {
+            if (isSuccess) {
+                location.reload();
+            }
+            else {
+                this.remove();
+            }
+        });
+    }
     render() {
         const styleLink = `<link rel="stylesheet" href="/styles/modal-window.css" />`;
         let title = "";
@@ -138,10 +168,6 @@ class ModalAction extends HTMLElement {
         `;
                 break;
             }
-            case "topUpAnotherPersonalCard": {
-                title = "Переказ коштів";
-                buttonText = "Надіслати";
-            }
             default:
                 this.shadowRoot.innerHTML = "";
                 return;
@@ -173,25 +199,22 @@ class ModalAction extends HTMLElement {
             if (e.target === overlay)
                 this.remove();
         });
-        const cardRadios = root.querySelectorAll('input[name="fromCard"]');
-        const numberInput = root.querySelector("#numberUserCard");
+        const cardRadios = root.querySelectorAll('input[name="numberCard"]');
+        const numberInput = root.querySelector("#enteredCardNumber");
         if (numberInput && cardRadios.length > 0) {
-            const setManualMode = (manual) => {
+            numberInput.addEventListener("focus", () => {
                 cardRadios.forEach((r) => {
-                    r.required = !manual;
-                    if (manual)
-                        r.checked = false;
+                    r.checked = false;
+                    r.required = false;
                 });
-                numberInput.required = manual;
-                if (!manual)
-                    numberInput.value = "";
-            };
-            numberInput.addEventListener("focus", () => setManualMode(true));
+            });
             cardRadios.forEach((radio) => {
-                radio.addEventListener("change", () => setManualMode(false));
+                radio.addEventListener("change", () => {
+                    numberInput.value = "";
+                });
             });
         }
-        form?.addEventListener("submit", (e) => {
+        form.addEventListener("submit", (e) => {
             e.preventDefault();
             const data = Object.fromEntries(new FormData(form));
             this.dispatchEvent(new CustomEvent("modal-submit", {
@@ -199,7 +222,6 @@ class ModalAction extends HTMLElement {
                 bubbles: true,
                 composed: true,
             }));
-            this.remove();
         });
     }
 }

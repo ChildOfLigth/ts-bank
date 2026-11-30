@@ -181,3 +181,59 @@
   outline: 2px solid #1769ed;
   outline-offset: 2px;
 }
+
+.content_result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.result_icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #1769ed;
+  font-size: 36px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.content_result[data-status="rejected"] .result_icon {
+  background-color: #000000;
+}
+
+.result_title {
+  margin: 0;
+  font-size: 22px;
+  color: #000000;
+}
+
+.result_description {
+  margin: 0;
+  font-size: 16px;
+  color: #000000;
+  opacity: 0.6;
+}
+
+.result_btn {
+  width: 100%;
+  margin-top: 8px;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background-color: #1769ed;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.result_btn:hover {
+  background-color: #000000;
+}

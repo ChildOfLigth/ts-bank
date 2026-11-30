@@ -4,14 +4,14 @@ import { usersList } from "../usersList.js";
 function toppingUpPersonalCard(cardNumber, sum) {
     const user = getUser();
     if (user === null)
-        return;
+        return "rejected";
     const currentCard = user.cards?.find((card) => card.cardNumber === cardNumber);
     if (!currentCard || isNaN(sum) || sum <= 0)
-        return;
+        return "rejected";
     currentCard.balance += sum;
     localStorage.setItem("user", JSON.stringify(user));
-    createTransactionInfo(currentCard.id, "topUpBalance", String(sum));
-    window.location.reload();
+    createTransactionInfo(currentCard.id, "topUpBalance", sum);
+    return "successfully";
 }
 function transferMoney(senderNum, recipientNum, sum) {
     const user = getUser();
@@ -24,21 +24,27 @@ function transferMoney(senderNum, recipientNum, sum) {
             return true;
         return false;
     };
-    if (checkUser(recipientUser)) {
-        const recipientCard = recipientUser.cards.find((card) => card.cardNumber === recipientNum);
-        if (recipientCard !== undefined)
-            recipientCard.balance += sum;
-    }
-    ;
     if (checkUser(user)) {
         const userCard = user.cards.find((card) => card.cardNumber === senderNum);
-        if (userCard !== undefined)
-            userCard.balance -= sum;
-        console.log(userCard);
+        if (userCard === undefined)
+            return "rejected";
+        const balanceCheck = userCard.balance - sum;
+        if (0 > balanceCheck)
+            return "rejected";
+        userCard.balance -= sum;
+        localStorage.setItem("user", JSON.stringify(user));
+        createTransactionInfo(userCard.id, "transferringMoney", sum, false);
+        if (checkUser(recipientUser)) {
+            const recipientCard = recipientUser.cards.find((card) => card.cardNumber === recipientNum);
+            if (recipientCard === undefined)
+                return "rejected";
+            recipientCard.balance += sum;
+            createTransactionInfo(recipientCard.id, "transferringMoney", sum, true);
+        }
+        return "successfully";
     }
-    ;
+    return "rejected";
 }
-;
 function openModal(type) {
     const modal = document.createElement("modal-window");
     modal.setAttribute("type", type);
@@ -46,22 +52,21 @@ function openModal(type) {
         const { type, amount, cardNumber, ...data } = e.detail;
         switch (type) {
             case "topUpBalance":
-                toppingUpPersonalCard(cardNumber, Number(amount));
+                const res = toppingUpPersonalCard(cardNumber, Number(amount));
+                modal.showSuccessMessage(res);
                 break;
             case "transferringMoney":
                 {
                     const { numberCard, enteredCardNumber, recipient } = data;
-                    console.log(numberCard, enteredCardNumber);
                     if (enteredCardNumber.length > 0) {
-                        transferMoney(enteredCardNumber, recipient, amount);
+                        const res = transferMoney(enteredCardNumber, recipient, Number(amount));
+                        modal.showSuccessMessage(res);
                     }
-                    ;
                     if (numberCard !== undefined && enteredCardNumber.length === 0) {
-                        transferMoney(numberCard, recipient, amount);
+                        const res = transferMoney(numberCard, recipient, Number(amount));
+                        modal.showSuccessMessage(res);
                     }
-                    ;
                 }
-                ;
                 break;
         }
     });
@@ -73,7 +78,4 @@ document.querySelector("#account-top-up")?.addEventListener("click", () => {
 document
     .querySelector("#transferring-money")
     ?.addEventListener("click", () => openModal("transferringMoney"));
-document
-    .querySelector("#transfer-between-own-cards")
-    ?.addEventListener("click", () => openModal("topUpAnotherPersonalCard"));
 //# sourceMappingURL=operatiosWithCard.js.map

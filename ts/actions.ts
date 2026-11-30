@@ -78,7 +78,7 @@ function creatingCard(type: TypeCard, pincode: string) {
 function createTransactionInfo(
   id: string,
   type: TypeOperations,
-  sum: string,
+  sum: number,
   isIncoming: boolean = false
 ) {
   let descOperation: string;
