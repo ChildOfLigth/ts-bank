@@ -1,9 +1,10 @@
 import { createTransactionInfo, getUser } from "../actions.js";
 import "../components/ModalAction.js";
 import { BankCard, TypeOperations, User } from "../types.js";
-import { usersList } from "../usersList.js";
-
 type ReturnedRes = "successfully" | "rejected";
+
+const getUsersList = (): Array<User> =>
+  JSON.parse(localStorage.getItem("usersList") ?? "[]");
 
 function toppingUpPersonalCard(cardNumber: string, sum: number): ReturnedRes {
   const user = getUser();
@@ -27,6 +28,7 @@ function transferMoney(
   sum: number,
 ): ReturnedRes {
   const user = getUser();
+  const usersList = getUsersList();
   const recipientUser = usersList.find((user) => {
     if (user !== null && user.cards !== undefined)
       return user.cards.find((card) => card.cardNumber == recipientNum);
@@ -44,22 +46,30 @@ function transferMoney(
     const userCard = user.cards.find((card) => card.cardNumber === senderNum);
 
     if (userCard === undefined) return "rejected";
-    const balanceCheck = userCard.balance - sum;
+    if (senderNum === recipientNum) return "rejected";
+    if (0 > userCard.balance - sum) return "rejected";
 
-    if (0 > balanceCheck) return "rejected";
+    const ownRecipientCard = user.cards.find(
+      (card) => card.cardNumber === recipientNum,
+    );
+    const recipientCard =
+      ownRecipientCard ??
+      (checkUser(recipientUser)
+        ? recipientUser.cards.find((card) => card.cardNumber === recipientNum)
+        : undefined);
+
+    if (recipientCard === undefined) return "rejected";
 
     userCard.balance -= sum;
-    localStorage.setItem("user", JSON.stringify(user));
-    createTransactionInfo(userCard.id, "transferringMoney", sum, false);
+    recipientCard.balance += sum;
 
-    if (checkUser(recipientUser)) {
-      const recipientCard = recipientUser.cards.find(
-        (card) => card.cardNumber === recipientNum,
-      );
-      if (recipientCard === undefined) return "rejected";
-      recipientCard.balance += sum;
-      createTransactionInfo(recipientCard.id, "transferringMoney", sum, true);
+    localStorage.setItem("user", JSON.stringify(user));
+    if (ownRecipientCard === undefined) {
+      localStorage.setItem("usersList", JSON.stringify(usersList));
     }
+
+    createTransactionInfo(userCard.id, "transferringMoney", sum, false);
+    createTransactionInfo(recipientCard.id, "transferringMoney", sum, true);
 
     return "successfully";
   }
@@ -106,9 +116,20 @@ function openModal(type: TypeOperations) {
   document.body.appendChild(modal);
 }
 
+function navToCreatingCard() {
+  const user = getUser();
+
+  if (user !== null) {
+    if (user.cards !== undefined && user.cards.length > 0) return;
+    window.navigation.navigate("/pages/creating-card.html");
+  }
+}
+
 document.querySelector("#account-top-up")?.addEventListener("click", () => {
+  navToCreatingCard();
   openModal("topUpBalance");
 });
-document
-  .querySelector("#transferring-money")
-  ?.addEventListener("click", () => openModal("transferringMoney"));
+document.querySelector("#transferring-money")?.addEventListener("click", () => {
+  navToCreatingCard();
+  openModal("transferringMoney");
+});

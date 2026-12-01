@@ -11,12 +11,18 @@ const form = wrapperForm.querySelector(
   ".form-wrapper_registr-user",
 ) as HTMLFormElement;
 
+const savedList = localStorage.getItem("usersList");
+if (savedList !== null) {
+  usersList.splice(0, usersList.length, ...JSON.parse(savedList));
+}
+
 const user = getUser();
 
 if (user !== null && user !== undefined) {
-  usersList.push(user);
+  if (!usersList.some((u) => u.id === user.id)) usersList.push(user);
+  localStorage.setItem("usersList", JSON.stringify(usersList));
   window.navigation.navigate("/pages/dashboard.html");
-};
+}
 
 const handleRegistration = (e: Event) => {
   e.preventDefault();
@@ -27,6 +33,8 @@ const handleRegistration = (e: Event) => {
     ...Object.fromEntries(formData.entries()),
   } as User;
 
+  usersList.push(newUser);
+  localStorage.setItem("usersList", JSON.stringify(usersList));
   localStorage.setItem("user", JSON.stringify(newUser));
   wrapperForm.classList.add("hidden");
   completionBlock.classList.remove("hidden");
